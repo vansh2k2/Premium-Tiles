@@ -1,0 +1,456 @@
+I want you to build a premium tiles company website inspired by high-end brands like “Modenity” but better, more modern and more animated.
+
+Tech stack:
+
+React + JavaScript
+
+Tailwind CSS
+
+React Router (for multiple pages)
+
+Framer Motion for advanced animations
+
+AOS (Animate on Scroll) for scroll-based reveals
+
+@lottiefiles/dotlottie-react for a preloader
+
+Optional: use icons from react-icons or similar
+
+The brand is a luxury tiles company. Use a professional, clean, minimal design with lots of white space and deep navy blue + beige + light grey color palette.
+Use a modern font like “Inter”, “Poppins” or “DM Sans” across the whole website.
+
+1. Global Layout & Behavior
+
+Create a full SPA with these main pages and nav links:
+
+Home
+
+Our Collection
+
+Curated Works
+
+The Vault
+
+Our Story
+
+Use React Router so each nav link goes to its own route.
+
+Preloader (Lottie):
+
+On first load, show a full-screen preloader using this Lottie:
+
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+
+const Preloader = () => (
+  <div className="fixed inset-0 flex items-center justify-center bg-[#0B2C4D] z-[9999]">
+    <DotLottieReact
+      src="https://lottie.host/41ea5ed8-f52b-4021-b989-32c105baa149/KuWkZSv1sM.lottie"
+      loop
+      autoplay
+    />
+  </div>
+);
+
+
+Keep it for ~2 seconds or until main app is “ready”.
+
+Then fade it out smoothly with Framer Motion (opacity + scale).
+
+Topbar (Marquee):
+
+A slim topbar above the navbar with a soft beige background.
+
+Inside, a marquee text like:
+“Premium Designer Imported Surfaces & Tiles • Global Designs • 3D Textured Finishes • Luxury For Every Space”
+
+Make the marquee smooth and infinite (CSS or JavaScript).
+
+Navbar (very important):
+
+Sticky navbar at the top with brand logo text on the left (e.g., “MODENITY” style logo in bold uppercase).
+
+Nav links: Home | Our Collection | Curated Works | The Vault | Our Story.
+
+On hover, each nav link should show a smooth underline animation (from center to edges or left to right) using Tailwind + Framer Motion. Make it look premium.
+
+On scroll down, the navbar should:
+
+Shrink in height slightly
+
+Get a blurred / frosted glass background with subtle drop shadow
+
+Animate into this new state using Framer Motion (transform + opacity).
+
+On scroll back to top, smoothly return to original transparent style.
+
+Search Icon (working):
+
+Add a search icon on the right of the navbar.
+
+On click, open a search overlay or modal from the top or center with:
+
+An input box
+
+Placeholder: “Search tiles, finishes, colors…”
+
+Dummy search that filters some tile cards on the current page or logs the query.
+
+“Any Query?” Button + Left Drawer:
+
+To the far right of the navbar, add a button: “Any Query?”
+
+Default style:
+
+Transparent background
+
+Rounded pill border
+
+Border in navy blue
+
+Text in navy blue
+
+On hover, show a liquid fill / gradient fill animation inside the button:
+
+Background color fills from left to right (or bottom to top) smoothly.
+
+Text color becomes white.
+
+On click, open a left-side drawer (slide-in panel) with nice animation:
+
+Drawer slides in from the left using Framer Motion (x: -100% to 0).
+
+Semi-transparent dark overlay on the rest of the site.
+
+Drawer content: “Any Query?” form for tile-related questions. Fields like:
+
+Name
+
+Email
+
+Phone Number
+
+Project Type (dropdown: Residential, Commercial, Hospitality, Outdoor, Other)
+
+Tile Category (dropdown: Floor Tiles, Wall Tiles, Outdoor, 3D Textured, Marble Look, Wood Look)
+
+Preferred Size (input or select: 300x300, 600x600, 600x1200, etc.)
+
+Budget Range
+
+Message / Query textarea: “Describe your requirement…”
+
+Add a Submit button with subtle gradient and hover glow.
+
+For now, submission can just log data or show a success toast.
+
+2. Home Page Structure
+
+Home page should feel cinematic and animated heavily (but still smooth and classy).
+
+2.1 Hero Carousel (Advanced)
+
+At the top of Home under navbar, create a full-width hero carousel with:
+
+Background images of high-quality HD tile setups (living room, bathroom, lobby, etc.)
+
+Overlay heading and subheading text.
+
+Requirements:
+
+Slides auto-change every 3 seconds.
+
+Provide Next and Previous arrow buttons with hover effects.
+
+Each slide should animate with something unique, not just fade:
+
+Example:
+
+Image slides in with slight parallax (x and scale).
+
+Text comes with split text animation (heading letters staggered via Framer Motion).
+
+Subtext fades and moves up slightly.
+
+Add small slide indicators (dots or lines) at bottom center.
+
+Make transitions smooth (easing, 0.8s–1s).
+
+Slide examples (dummy content):
+
+“Elevate Every Surface” – “Imported luxury tiles with 3D depth and timeless finishes.”
+
+“Modern Blue Series” – “Deep navy hues for bold, contemporary interiors.”
+
+“Beige & Stone Classics” – “Soft textures for warm, minimal spaces.”
+
+2.2 New Arrivals Section
+
+Title: NEW ARRIVALS
+
+Display 4–6 cards in a responsive grid.
+
+Each card:
+
+Large tile color block with name: Azure Marble, Sand Stone, Midnight Matte, Royal Decor, etc.
+
+Below: size, usage (e.g. “Size: 600mm x 1200mm”).
+
+A button: DETAILS.
+
+Animations & Hover:
+
+On scroll, reveal cards with staggered Framer Motion (slight upward movement + fade + scale).
+
+On hover:
+
+A high-quality tile image slides or fades in over the color block.
+
+Add a subtle shine / gloss effect: a diagonal light sweep across the card using CSS animation.
+
+Button underline or background subtle transition.
+
+2.3 The Modernity Collection (Tiles Categories)
+
+Title: THE MODENITY COLLECTION (or similar).
+
+Horizontal grid of categories: Brick, Hexagon, Marble, Mosaic, Stone, Wood etc. (like your prototype but improved).
+
+Each category tile:
+
+Big text in center.
+
+Different background color or subtle gradient.
+
+On hover:
+
+Slight 3D tilt (rotateX/rotateY).
+
+Shadow intensifies.
+
+Background texture appears (tile pattern).
+
+Use Framer Motion for smooth tilt.
+
+2.4 About Us (Short)
+
+Two-column layout:
+
+Left: text about brand, design integrity, premium sourcing.
+
+Right: image of an interior shot overlaid with gradient and tile pattern.
+
+Use parallax effect on the image when scrolling.
+
+Animate text with AOS (fade-up) and image with Framer Motion (scale-in).
+
+2.5 Partners Marquee (Logos)
+
+A horizontal marquee of partner logos: Hilton, Marriott, Radisson, Taj Hotels, Oberoi, Hyatt, DLF etc.
+
+Use soft grey cards with rounded corners.
+
+Add gradient fade at the edges (left/right) like your prototype.
+
+On hover, logos scale up slightly and become more saturated.
+
+3. Our Collection Page (with Filters)
+
+This page should look like a premium product catalogue with working filters.
+
+3.1 Hero Section
+
+Parallax hero with a large background image of a luxurious living space with tiles.
+
+Title: OUR COLLECTIONS
+
+Subtext: “Curated. Refined. Timeless. Explore the textures that define modern living.”
+
+Apply parallax scroll effect and smooth fade for text.
+
+3.2 Filter Bar & Dropdown Panel
+
+A Filter Collection ▾ button in the center.
+
+On click, a large filter panel drops down (like a mega dropdown) with:
+
+Categories: Floor Tiles, Wall Cladding, Outdoor, 3D, etc.
+
+Essence/Finish: Matt Finish, High Gloss, Wood Effect, Textured / Uneven.
+
+Dimensions: 3x12, 4x12, 4x4, etc.
+
+Shape: square, rectangle, hexagon icons.
+
+Palette (color swatches): navy, beige, grey, white, black, etc.
+
+Filters should actually work:
+
+Filter the displayed tile cards based on selected options (even if it’s just dummy data).
+
+Animate panel opening/closing with Framer Motion (height and opacity).
+
+3.3 Tiles Grid
+
+Responsive cards similar to e-commerce:
+
+Big image of tile in a room.
+
+Name (e.g., Alpine Oak, Carrara Mist, Urban Concrete, Noir Slate).
+
+Category (Floor | Wooden, Wall | Gloss, etc.).
+
+Button: VIEW DETAILS.
+
+Hover effects:
+
+Image zoom-in slightly.
+
+Gloss/shine sweep animation.
+
+Slight card lift with shadow.
+
+On scroll, use AOS with alternating directions (fade-up, fade-right, fade-left).
+
+4. Curated Works Page
+
+Showcase finished projects / inspiration.
+
+Structure:
+
+Hero Parallax Section – big title: “THE GALLERY” / “Curated Works” with a background video or image.
+
+Design Journal section:
+
+Cards like “Blue Interiors”, “Beige Trends”.
+
+Each card has:
+
+Large color tile area (navy / beige).
+
+Title, short description, “Read More →”.
+
+Hover: card lifts, gradient highlight, subtle glow.
+
+Inspiration Gallery:
+
+Masonry or grid layout of different tile use cases: Grand Bathroom, Kitchen, Patio, Living Space, etc.
+
+Some tiles bigger than others.
+
+Add shine effect that auto-runs (not only on hover) so images feel glossy.
+
+Reveal images one by one (staggered, direction alternated).
+
+Hover behavior:
+
+On hover of any tile block, overlay text appears with gradient and CTA like “View Project”.
+
+5. The Vault Page (PDF Library)
+
+This page will host many PDF catalogs and brochures.
+
+Hero section: “THE VAULT – Architecture in Motion”.
+
+Subtext: “Browse technical catalogs, brochures, and collection PDFs.”
+
+Layout:
+
+Grid or list of PDF cards.
+
+Each card:
+
+Thumbnail area (use a gradient or icon if no real PDF preview).
+
+Title, short description.
+
+Badge for type: Technical Spec, Brochure, Lookbook, etc.
+
+Actions: “View PDF” and “Download”.
+
+Use dummy PDF URLs or placeholders.
+
+Hover effect: show subtle border glow + icon animation (document icon bouncing / rotating slightly).
+
+Add filters/tabs at top:
+
+All | Floor Series | Wall Series | Outdoor | 3D Textures | Brochures.
+
+Use Framer Motion to animate tab switching (content fades and slides).
+
+6. Our Story Page
+
+This page should feel narrative and animated.
+
+6.1 About & Vision / Mission
+
+Section 1: “Our Story” text with background parallax image of studio/factory.
+
+Section 2: Two/three cards: “Our Vision”, “Our Mission”, “Our Values”.
+
+Each card with icon and paragraph.
+
+Hover: subtle tilt + underline.
+
+6.2 Our Journey Timeline (Horizontal)
+
+Create a horizontal scrollable timeline, similar to a road/wave graph.
+
+Years: 2019, 2020, 2021, 2022, 2023, 2025 etc.
+
+Each year has:
+
+Year text.
+
+Small milestone description (e.g., Inception, First manufacturing plant, Launch of Blue Series, Global Export Awards, Digital Vault Launch, 1000+ pincodes).
+
+Visual:
+
+A flowing path / line that curves up and down like a road.
+
+Circular points for each milestone with shadows.
+
+Interaction & Animation:
+
+Use Framer Motion and horizontal scroll.
+
+When a milestone comes into view, the dot and the text pop up (scale + glow).
+
+Provide a bottom scrollbar or arrow buttons to scroll right/left.
+
+7. Animation Guidelines
+
+Do not use plain/basic Framer Motion defaults. Use more polished easing and stagger.
+
+Use staggered reveals for groups of cards.
+
+Use parallax effects for hero/background images.
+
+Use shine/gloss effects on tile images and cards.
+
+Use hover transforms (scale, rotate, translate, box-shadow) but keep them smooth and subtle, not cartoonish.
+
+Combine AOS for simple scroll reveals and Framer Motion for more advanced sequences.
+
+8. Extra Details
+
+Use lots of content sections on every page (not just one or two). It should feel like a complete, long, premium site.
+
+Use HD tile images from placeholders/unsplash/pexels or gradient placeholders with patterns if real images not available.
+
+Make everything fully responsive (desktop, tablet, mobile).
+
+Code should be clean and modular:
+
+Separate components: Navbar, Footer, Preloader, HeroCarousel, NewArrivals, ModernCollection, AboutPreview, PartnersMarquee, FilterPanel, TileGrid, Gallery, JourneyTimeline, QueryDrawer, etc.
+
+Add a nice footer with:
+
+Company info
+
+Quick links
+
+Contact info
+
+Social icons.
+
+Generate all the React + Tailwind code and any necessary configuration so I can copy it into a new React project, run npm install, and npm start and see the full working animated website.
