@@ -2,10 +2,12 @@ import { motion } from 'framer-motion';
 import { Navbar } from '@/components/Navbar';
 import { Marquee } from '@/components/Marquee';
 import { Footer } from '@/components/Footer';
-import { ArrowRight } from 'lucide-react';
+import { ParallaxSection } from '@/components/ParallaxSection';
+import { ArrowRight, Quote } from 'lucide-react';
 import livingRoom from '@assets/generated_images/luxury_white_marble_living_room.png';
 import bathroom from '@assets/generated_images/dark_navy_bathroom_tiles.png';
 import lobby from '@assets/generated_images/beige_stone_lobby.png';
+import studio from '@assets/generated_images/design_studio_interior.png';
 
 export default function Curated() {
   const projects = [
@@ -40,6 +42,23 @@ export default function Curated() {
           A showcase of architectural excellence. Where our surfaces meet visionary design.
         </motion.p>
       </div>
+      
+      <ParallaxSection image={studio} height="h-[40vh]" />
+
+      {/* Design Philosophy */}
+      <section className="py-24 px-6 md:px-12 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+            <Quote className="w-12 h-12 text-[#C5A47E] mx-auto mb-8 opacity-50" />
+            <motion.h2 
+               className="text-3xl md:text-4xl font-display font-bold text-[#0B2C4D] leading-relaxed italic"
+               initial={{ opacity: 0 }}
+               whileInView={{ opacity: 1 }}
+               viewport={{ once: true }}
+            >
+               "We believe that a surface is not just a background, but the foundation of an atmosphere. It dictates light, sound, and feeling."
+            </motion.h2>
+        </div>
+      </section>
 
       {/* Design Journal */}
       <section className="bg-[#F5F1EA] py-24 px-6 md:px-12">

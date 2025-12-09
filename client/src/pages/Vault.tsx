@@ -3,7 +3,9 @@ import { motion } from 'framer-motion';
 import { Navbar } from '@/components/Navbar';
 import { Marquee } from '@/components/Marquee';
 import { Footer } from '@/components/Footer';
-import { FileText, Download, Eye } from 'lucide-react';
+import { ParallaxSection } from '@/components/ParallaxSection';
+import { FileText, Download, Eye, HelpCircle, Box } from 'lucide-react';
+import marble from '@assets/generated_images/white_marble_texture.png';
 
 export default function Vault() {
   const [activeTab, setActiveTab] = useState('All');
@@ -48,6 +50,8 @@ export default function Vault() {
           </motion.p>
         </div>
       </div>
+      
+      <ParallaxSection image={marble} height="h-[30vh]" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-12">
         {/* Tabs */}
@@ -68,7 +72,7 @@ export default function Vault() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {filteredDocs.map((doc, idx) => (
             <motion.div
               key={idx}
@@ -97,6 +101,37 @@ export default function Vault() {
               </div>
             </motion.div>
           ))}
+        </div>
+        
+        {/* Support Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+           <motion.div 
+             className="bg-[#0B2C4D] p-10 rounded-xl text-white flex items-center gap-6"
+             whileHover={{ y: -5 }}
+           >
+              <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center">
+                 <Box className="w-8 h-8 text-[#C5A47E]" />
+              </div>
+              <div>
+                 <h3 className="text-xl font-bold font-display mb-2">Request Samples</h3>
+                 <p className="text-white/60 mb-4">Order physical samples to see and feel the texture.</p>
+                 <button className="text-[#C5A47E] font-bold uppercase text-xs tracking-widest">Order Now →</button>
+              </div>
+           </motion.div>
+           
+           <motion.div 
+             className="bg-white p-10 rounded-xl border border-gray-200 flex items-center gap-6"
+             whileHover={{ y: -5 }}
+           >
+              <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center">
+                 <HelpCircle className="w-8 h-8 text-[#0B2C4D]" />
+              </div>
+              <div>
+                 <h3 className="text-xl font-bold font-display mb-2 text-[#0B2C4D]">FAQ</h3>
+                 <p className="text-gray-500 mb-4">Have questions about installation or maintenance?</p>
+                 <button className="text-[#0B2C4D] font-bold uppercase text-xs tracking-widest">Read FAQ →</button>
+              </div>
+           </motion.div>
         </div>
       </div>
 

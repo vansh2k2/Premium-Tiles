@@ -5,12 +5,15 @@ import { Marquee } from '@/components/Marquee';
 import { Footer } from '@/components/Footer';
 import { FilterPanel } from '@/components/FilterPanel';
 import { TileCard } from '@/components/TileCard';
+import { ParallaxSection } from '@/components/ParallaxSection';
+import { Newsletter } from '@/components/Newsletter';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import livingRoom from '@assets/generated_images/luxury_white_marble_living_room.png';
 import bathroom from '@assets/generated_images/dark_navy_bathroom_tiles.png';
 import lobby from '@assets/generated_images/beige_stone_lobby.png';
 import marble from '@assets/generated_images/white_marble_texture.png';
 import blue3d from '@assets/generated_images/blue_3d_tile_texture.png';
+import concrete from '@assets/generated_images/concrete_texture_wall.png';
 
 export default function Collection() {
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -31,35 +34,28 @@ export default function Collection() {
       <Marquee />
       <Navbar />
 
-      {/* Hero */}
-      <div className="relative h-[60vh] bg-gray-900 flex items-center justify-center overflow-hidden">
-        <motion.div 
-          className="absolute inset-0"
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 10, repeat: Infinity, repeatType: "mirror" }}
-        >
-          <img src={livingRoom} alt="Collection Hero" className="w-full h-full object-cover opacity-60" />
-        </motion.div>
-        <div className="relative z-10 text-center max-w-3xl px-6">
-          <motion.h1 
-            className="text-5xl md:text-7xl font-display font-bold text-white mb-6"
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8 }}
+      <ParallaxSection 
+        image={livingRoom} 
+        title="OUR COLLECTIONS" 
+        subtitle="Curated. Refined. Timeless. Explore the textures that define modern living."
+        height="h-[70vh]"
+      />
+
+      {/* Featured Series Banner */}
+      <section className="py-16 bg-[#F5F1EA]">
+        <div className="container mx-auto px-6 text-center">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-2xl font-display font-bold text-[#0B2C4D] mb-4"
           >
-            OUR COLLECTIONS
-          </motion.h1>
-          <motion.p 
-            className="text-xl text-white/80 font-light"
-            initial={{ y: 30, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            Curated. Refined. Timeless. Explore the textures that define modern living.
-          </motion.p>
+            Featured: The Heritage Series
+          </motion.h2>
+          <p className="max-w-2xl mx-auto text-gray-500">
+            A celebration of traditional craftsmanship meeting modern technology.
+          </p>
         </div>
-      </div>
+      </section>
 
       {/* Filter Bar */}
       <div className="sticky top-[102px] z-40 bg-white border-b border-gray-100 shadow-sm">
@@ -92,6 +88,14 @@ export default function Collection() {
         </div>
       </div>
 
+      <ParallaxSection 
+        image={concrete} 
+        title="Material Spotlight" 
+        subtitle="Discover the raw beauty of our architectural concrete series."
+        height="h-[50vh]"
+      />
+
+      <Newsletter />
       <Footer />
     </div>
   );

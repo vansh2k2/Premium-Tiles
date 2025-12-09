@@ -5,12 +5,18 @@ import { Footer } from '@/components/Footer';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import { TileCard } from '@/components/TileCard';
 import { PartnerMarquee } from '@/components/PartnerMarquee';
+import { ParallaxSection } from '@/components/ParallaxSection';
+import { WhyChooseUs } from '@/components/WhyChooseUs';
+import { Testimonials } from '@/components/Testimonials';
+import { Newsletter } from '@/components/Newsletter';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import livingRoom from '@assets/generated_images/luxury_white_marble_living_room.png';
 import bathroom from '@assets/generated_images/dark_navy_bathroom_tiles.png';
 import lobby from '@assets/generated_images/beige_stone_lobby.png';
 import marble from '@assets/generated_images/white_marble_texture.png';
+import concrete from '@assets/generated_images/concrete_texture_wall.png';
+import studio from '@assets/generated_images/design_studio_interior.png';
 
 export default function Home() {
   const newArrivals = [
@@ -35,9 +41,26 @@ export default function Home() {
       <Navbar />
       
       <HeroCarousel />
+      
+      {/* Introduction */}
+      <section className="py-32 px-6 md:px-12 bg-white text-center">
+         <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="max-w-4xl mx-auto"
+         >
+           <h2 className="text-sm font-bold text-[#C5A47E] uppercase tracking-widest mb-4">The Art of Surface</h2>
+           <p className="text-3xl md:text-5xl font-display font-bold text-[#0B2C4D] leading-tight mb-8">
+             We curate surfaces that transform spaces into experiences. Discover the intersection of nature and innovation.
+           </p>
+           <div className="w-20 h-1 bg-[#0B2C4D] mx-auto opacity-20" />
+         </motion.div>
+      </section>
 
       {/* New Arrivals */}
-      <section className="py-24 px-6 md:px-12 bg-white">
+      <section className="py-24 px-6 md:px-12 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-end mb-12">
             <div>
@@ -62,14 +85,14 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          
-          <div className="mt-12 md:hidden flex justify-center">
-            <Button variant="outline" className="border-[#0B2C4D] text-[#0B2C4D] hover:bg-[#0B2C4D] hover:text-white transition-all uppercase tracking-widest text-xs font-bold py-6 px-8 rounded-full">
-              View All Products
-            </Button>
-          </div>
         </div>
       </section>
+
+      <ParallaxSection 
+        image={concrete} 
+        title="Modern Brutalism" 
+        subtitle="Explore our new concrete texture collection." 
+      />
 
       {/* The Modenity Collection */}
       <section className="py-24 bg-[#F5F1EA]">
@@ -95,23 +118,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* About Section */}
+      <WhyChooseUs />
+
+      {/* About Section Expanded */}
       <section className="py-32 px-6 md:px-12 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="order-2 lg:order-1">
+          <div className="order-2 lg:order-1 relative">
             <motion.div 
-              className="relative aspect-[4/3] rounded-sm overflow-hidden"
+              className="relative aspect-[4/3] rounded-sm overflow-hidden z-10"
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
-              <img src={livingRoom} alt="Interior Design" className="w-full h-full object-cover" />
-              <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-[#0B2C4D] -z-10" />
+              <img src={studio} alt="Design Studio" className="w-full h-full object-cover" />
             </motion.div>
+            {/* Decor element */}
+            <motion.div 
+               className="absolute -top-10 -left-10 w-32 h-32 border-2 border-[#C5A47E] z-0"
+               initial={{ opacity: 0, rotate: -45 }}
+               whileInView={{ opacity: 1, rotate: 0 }}
+               transition={{ duration: 1 }}
+            />
           </div>
           
           <div className="order-1 lg:order-2">
+            <motion.span 
+              className="text-[#C5A47E] font-bold uppercase tracking-widest text-sm mb-4 block"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+            >
+              About Us
+            </motion.span>
             <motion.h2 
               className="text-4xl md:text-6xl font-display font-bold text-[#0B2C4D] mb-8 leading-tight"
               initial={{ opacity: 0, y: 30 }}
@@ -131,11 +169,29 @@ export default function Home() {
             >
               We travel the world to find surfaces that tell a story. From Italian marble quarries to Spanish ceramic ateliers, Modenity brings you the finest selection of premium tiles and surfaces.
             </motion.p>
+            
+            <motion.ul className="space-y-4 mb-8">
+              {["Exclusive Partner Network", "Custom Design Solutions", "Technical Specification Support"].map((item, i) => (
+                <motion.li 
+                  key={i}
+                  className="flex items-center text-[#0B2C4D] font-medium"
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 + (i * 0.1) }}
+                >
+                  <span className="w-6 h-6 rounded-full bg-[#F5F1EA] flex items-center justify-center mr-3 text-[#C5A47E]">
+                    <Check className="w-3 h-3" />
+                  </span>
+                  {item}
+                </motion.li>
+              ))}
+            </motion.ul>
+
             <motion.div
                initial={{ opacity: 0, y: 30 }}
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
-               transition={{ duration: 0.8, delay: 0.4 }}
+               transition={{ duration: 0.8, delay: 0.6 }}
             >
               <Button className="bg-[#0B2C4D] text-white hover:bg-[#1a4c7e] py-6 px-8 rounded-full uppercase tracking-widest text-xs font-bold flex items-center gap-2">
                 Read Our Story <ArrowRight className="w-4 h-4" />
@@ -145,7 +201,12 @@ export default function Home() {
         </div>
       </section>
 
+      <Testimonials />
+      
       <PartnerMarquee />
+      
+      <Newsletter />
+      
       <Footer />
     </div>
   );
